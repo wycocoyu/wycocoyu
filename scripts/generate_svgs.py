@@ -86,7 +86,7 @@ def render_bento(t: dict[str, str], lang: str = "en") -> str:
   <!-- Top-Right KPI Card -->
   <rect x="576" y="20" width="264" height="112" rx="10" fill="{t['card']}" stroke="{t['border']}"/>
   <text x="596" y="47" fill="{t['muted']}" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{kpi_title}</text>
-  <text x="596" y="86" fill="{t['amber']}" font-size="28" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">600</text>
+  <text x="596" y="86" fill="{t['amber']}" font-size="28" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">597</text>
   <text x="596" y="108" fill="{t['muted']}" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{kpi_stars}</text>
   <text x="684" y="86" fill="{t['blue']}" font-size="28" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">26</text>
   <text x="684" y="108" fill="{t['muted']}" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{kpi_prs}</text>

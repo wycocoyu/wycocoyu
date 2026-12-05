@@ -37,9 +37,6 @@
 | :--- | :--- | :--- | :--- |
 | [**wycocoyu/agy-context-dashboard**](https://github.com/wycocoyu/agy-context-dashboard) | **407** | `v1.0.16` · MIT | Google Antigravity 上下文窗口拆解、Token 缓存命中率、额度预测与界面汉化插件（`22` forks） |
 | [**wycocoyu/cococv**](https://github.com/wycocoyu/cococv) | **190** | 在线运行 · MIT | 全栈 AI 简历与 LaTeX PDF 编辑器（[cococv.cn](https://cococv.cn)），支持 ATS 诊断与 Agent CLI/Skill |
-| [**wycocoyu/agy-project-sidebar**](https://github.com/wycocoyu/agy-project-sidebar) | **2** | MIT | 基于 Sidecar + CDP 注入的 Antigravity 持久化项目、需求与会话树侧边栏插件 |
-| [**wycocoyu/agy-bots**](https://github.com/wycocoyu/agy-bots) | **1** | 维护中 | Antigravity 桌面端联系人名册式持久化 AI Bot（原生 MCP App） |
-| [**wycocoyu/agy-desktop**](https://github.com/wycocoyu/agy-desktop) | — | MIT | 融合上下文编译器、沙箱与桌面工具链的 Agent Execution Harness 与 ACP 网关 |
 
 ---
 

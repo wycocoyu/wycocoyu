@@ -37,9 +37,6 @@ Backend & AI Agent Infrastructure Engineer focusing on **Agent Execution Harness
 | :--- | :--- | :--- | :--- |
 | [**wycocoyu/agy-context-dashboard**](https://github.com/wycocoyu/agy-context-dashboard) | **407** | `v1.0.16` · MIT | Context window breakdown, token cache hit rate, quota forecast & localization plugin for Antigravity (`22` forks) |
 | [**wycocoyu/cococv**](https://github.com/wycocoyu/cococv) | **190** | Live · MIT | Full-stack AI Resume & LaTeX PDF editor ([cococv.cn](https://cococv.cn)) with ATS diagnostics and Agent CLI/Skill |
-| [**wycocoyu/agy-project-sidebar**](https://github.com/wycocoyu/agy-project-sidebar) | **2** | MIT | Persistent project, requirement & session tree sidebar for Antigravity via Sidecar + CDP injection |
-| [**wycocoyu/agy-bots**](https://github.com/wycocoyu/agy-bots) | **1** | Active | Contact-roster style persistent AI bots inside Antigravity Desktop (native MCP App) |
-| [**wycocoyu/agy-desktop**](https://github.com/wycocoyu/agy-desktop) | — | MIT | Agent Execution Harness & ACP gateway combining context compiler, sandbox, and desktop tooling |
 
 ---
 
