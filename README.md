@@ -17,10 +17,6 @@
 
 Backend & AI Agent Infrastructure Engineer focusing on **Agent Execution Harnesses**, **Context Engineering**, **MCP / ACP Toolchains**, and **Go Distributed Systems**.
 
----
-
-### Open-Source Telemetry
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-dashboard-dark.svg" />

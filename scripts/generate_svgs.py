@@ -34,26 +34,32 @@ THEMES = {
 
 
 def render_bento(t: dict[str, str], lang: str = "en") -> str:
+    is_dark = t["canvas"] == "#0d1117"
+    dot_opacity = "0.14" if is_dark else "0.18"
+    spec_opacity = "0.45" if is_dark else "0.8"
+    kpi_box_fill = "#0d1117" if is_dark else "#ffffff"
     if lang == "zh":
-        status_label = "在线 · 开源维护者 &amp; AGENT 基础设施工程师"
-        subtitle = "维护 agy-context-dashboard (★407) 与 CocoCV (★190) · 14 个开源仓贡献者"
-        kpi_title = "开源影响力总览"
+        status_label = "在线 · 开源维护者 &amp; AGENT 基础设施"
+        hero_title = "AI Agent 基础设施 &amp; 开源维护"
+        subtitle = "维护 agy-context-dashboard (★407) 与 CocoCV (★190) · 14 个开源仓贡献"
+        kpi_title = "OPEN SOURCE IMPACT"
         kpi_stars = "自研 Stars"
         kpi_prs = "已合并 PR"
         kpi_repos = "外部开源仓"
         comp_title = "外部贡献分布 · 26 个已合并 PR（按领域）"
         comp_tag = "VERIFIED OSS"
-        leg1 = "上下文与记忆 (3): OpenViking, PowerContext"
-        leg2 = "Agent 运行时与连接器 (7): CUA, Octop, LoopForge, pi-web, Goal"
-        leg3 = "桌面端与界面 (5): Cindy, Pairlet, AIResume"
-        leg4 = "协议与分布式底座 (11): mcp-go, OpenMeld, Dubbo, Seata-Go"
+        leg1 = "上下文与记忆 (11.5%): OpenViking, PowerContext"
+        leg2 = "Agent 运行时 (26.9%): CUA, Octop, LoopForge, pi-web"
+        leg3 = "桌面端与界面 (19.2%): Cindy, Pairlet, AIResume"
+        leg4 = "协议与分布式 (42.3%): mcp-go, OpenMeld, Dubbo, Seata-Go"
         feed_title = "近期已合并外部 PR 精选"
         p1_desc = "Antigravity 上下文窗口、Token 缓存"
-        p1_desc2 = "命中率与额度仪表盘插件"
+        p1_desc2 = "命中率与额度仪表盘插件 · 22 forks"
         p2_desc = "AI 对话式 LaTeX PDF 简历与"
         p2_desc2 = "ATS 诊断平台（含 CLI / Skill）"
     else:
         status_label = "ONLINE · OSS MAINTAINER &amp; AGENT INFRA"
+        hero_title = "AI Agent Infra &amp; OSS Maintainer"
         subtitle = "Maintainer of agy-context-dashboard (★407) &amp; CocoCV (★190) · 14 OSS Repos"
         kpi_title = "OPEN SOURCE IMPACT"
         kpi_stars = "Own Stars"
@@ -61,82 +67,144 @@ def render_bento(t: dict[str, str], lang: str = "en") -> str:
         kpi_repos = "OSS Repos"
         comp_title = "Contribution Composition · 26 External Merged PRs"
         comp_tag = "VERIFIED OSS"
-        leg1 = "Context &amp; Memory (3): OpenViking, PowerContext"
-        leg2 = "Agent Runtime (7): CUA, Octop, LoopForge, pi-web, Goal"
-        leg3 = "Desktop &amp; UI (5): Cindy, Pairlet, AIResume"
-        leg4 = "Protocols &amp; Distributed (11): mcp-go, OpenMeld, Dubbo, Seata-Go"
+        leg1 = "Context &amp; Memory (11.5%): OpenViking, PowerContext"
+        leg2 = "Agent Runtime (26.9%): CUA, Octop, LoopForge, pi-web"
+        leg3 = "Desktop &amp; UI (19.2%): Cindy, Pairlet, AIResume"
+        leg4 = "Protocols &amp; Infra (42.3%): mcp-go, OpenMeld, Dubbo, Seata-Go"
         feed_title = "Recent Merged PRs (External OSS)"
         p1_desc = "Context window, token cache hit rate"
-        p1_desc2 = "&amp; quota telemetry plugin for Antigravity"
+        p1_desc2 = "&amp; quota telemetry plugin · 22 forks"
         p2_desc = "Full-stack AI Resume &amp; LaTeX PDF"
         p2_desc2 = "editor with ATS diagnostics &amp; CLI Skill"
 
+    rows = [
+        ("volcengine/OpenViking#8621", "read_visible prefetch"),
+        ("agegr/pi-web#1896", "append-mode subagent ctx"),
+        ("oceanbase/powercontext#2939", "ephemeral st_dev identity"),
+        ("trycua/cua#7731", "cua-driver clip &amp; compress"),
+        ("TencentCloud/Octop#3061,#3067", "GitHub &amp; Gitea MCP"),
+        ("makecindy/cindy#9310,#10719", "macOS split-view seams"),
+    ]
+    rows_svg = "\n".join(
+        f'    <g transform="translate(32, {316 + idx * 25})">\n'
+        f'      <rect x="0" y="0" width="66" height="18" rx="5" fill="{t["purple"]}" fill-opacity="0.15" stroke="{t["purple"]}" stroke-opacity="0.38"/>\n'
+        f'      <circle cx="10" cy="9" r="2.6" fill="{t["purple"]}"/>\n'
+        f'      <text x="17" y="12.5" fill="{t["purple"]}" font-size="9.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">MERGED</text>\n'
+        f'      <text x="76" y="13" fill="{t["text"]}" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{repo_pr}</text>\n'
+        f'      <text x="292" y="13" fill="{t["muted"]}" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{desc}</text>\n'
+        f'    </g>'
+        for idx, (repo_pr, desc) in enumerate(rows)
+    )
+
+    uid = f"{'d' if is_dark else 'l'}_{lang}"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 492" width="860" height="492" role="img" aria-label="Cocoyu Open Source Bento Dashboard">
-  <rect width="860" height="492" rx="14" fill="{t['canvas']}" stroke="{t['border']}" stroke-width="1.5"/>
+  <defs>
+    <pattern id="dots_{uid}" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="{t['muted']}" fill-opacity="{dot_opacity}"/>
+    </pattern>
+    <radialGradient id="glow1_{uid}" cx="18%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="{t['blue']}" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="{t['blue']}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2_{uid}" cx="85%" cy="82%" r="55%">
+      <stop offset="0%" stop-color="{t['purple']}" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="{t['purple']}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shimmer_{uid}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="barClip_{uid}">
+      <rect x="34" y="188" width="792" height="12" rx="4"/>
+    </clipPath>
+  </defs>
+
+  <!-- Subtle Dot Grid & Ambient Spotlight (no heavy outer frame) -->
+  <rect width="860" height="492" rx="14" fill="url(#dots_{uid})"/>
+  <rect width="860" height="492" rx="14" fill="url(#glow1_{uid})"/>
+  <rect width="860" height="492" rx="14" fill="url(#glow2_{uid})"/>
 
   <!-- Top-Left Identity Card -->
-  <rect x="20" y="20" width="540" height="112" rx="10" fill="{t['card']}" stroke="{t['border']}"/>
-  <circle cx="44" cy="48" r="5.5" fill="{t['green']}">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
+  <rect x="16" y="16" width="540" height="114" rx="11" fill="{t['card']}" stroke="{t['border']}"/>
+  <line x1="28" y1="16.5" x2="544" y2="16.5" stroke="{t['blue']}" stroke-opacity="{spec_opacity}" stroke-width="1"/>
+  <circle cx="40" cy="44" r="5" fill="{t['green']}">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite"/>
   </circle>
-  <text x="58" y="52" fill="{t['muted']}" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{status_label}</text>
-  <text x="38" y="84" fill="{t['text']}" font-size="23" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Hi, I'm Cocoyu (@wycocoyu)</text>
-  <text x="38" y="110" fill="{t['muted']}" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{subtitle}</text>
+  <text x="53" y="48" fill="{t['muted']}" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{status_label}</text>
+  <text x="34" y="81" fill="{t['text']}" font-size="22" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{hero_title}</text>
+  <text x="34" y="108" fill="{t['muted']}" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{subtitle}</text>
 
   <!-- Top-Right KPI Card -->
-  <rect x="576" y="20" width="264" height="112" rx="10" fill="{t['card']}" stroke="{t['border']}"/>
-  <text x="596" y="47" fill="{t['muted']}" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{kpi_title}</text>
-  <text x="596" y="86" fill="{t['amber']}" font-size="28" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">597</text>
-  <text x="596" y="108" fill="{t['muted']}" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{kpi_stars}</text>
-  <text x="684" y="86" fill="{t['blue']}" font-size="28" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">26</text>
-  <text x="684" y="108" fill="{t['muted']}" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{kpi_prs}</text>
-  <text x="766" y="86" fill="{t['green']}" font-size="28" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">14</text>
-  <text x="766" y="108" fill="{t['muted']}" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{kpi_repos}</text>
+  <rect x="572" y="16" width="272" height="114" rx="11" fill="{t['card']}" stroke="{t['border']}"/>
+  <line x1="584" y1="16.5" x2="832" y2="16.5" stroke="{t['amber']}" stroke-opacity="{spec_opacity}" stroke-width="1"/>
+  <text x="588" y="42" fill="{t['muted']}" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{kpi_title}</text>
+
+  <rect x="588" y="54" width="76" height="60" rx="8" fill="{kpi_box_fill}" stroke="{t['border']}" stroke-opacity="0.7"/>
+  <text x="626" y="85" text-anchor="middle" fill="{t['amber']}" font-size="23" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">597</text>
+  <text x="626" y="104" text-anchor="middle" fill="{t['muted']}" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{kpi_stars}</text>
+
+  <rect x="670" y="54" width="76" height="60" rx="8" fill="{kpi_box_fill}" stroke="{t['border']}" stroke-opacity="0.7"/>
+  <text x="708" y="85" text-anchor="middle" fill="{t['blue']}" font-size="23" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">26</text>
+  <text x="708" y="104" text-anchor="middle" fill="{t['muted']}" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{kpi_prs}</text>
+
+  <rect x="752" y="54" width="76" height="60" rx="8" fill="{kpi_box_fill}" stroke="{t['border']}" stroke-opacity="0.7"/>
+  <text x="790" y="85" text-anchor="middle" fill="{t['green']}" font-size="23" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">14</text>
+  <text x="790" y="104" text-anchor="middle" fill="{t['muted']}" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{kpi_repos}</text>
 
   <!-- Middle Contribution Composition Card -->
-  <rect x="20" y="148" width="820" height="106" rx="10" fill="{t['card']}" stroke="{t['border']}"/>
-  <text x="38" y="174" fill="{t['text']}" font-size="13" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{comp_title}</text>
-  <text x="822" y="174" text-anchor="end" fill="{t['muted']}" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{comp_tag}</text>
+  <rect x="16" y="144" width="828" height="108" rx="11" fill="{t['card']}" stroke="{t['border']}"/>
+  <text x="34" y="170" fill="{t['text']}" font-size="13" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{comp_title}</text>
+  <rect x="740" y="155" width="86" height="20" rx="5" fill="{t['green']}" fill-opacity="0.14" stroke="{t['green']}" stroke-opacity="0.35"/>
+  <text x="783" y="168.5" text-anchor="middle" fill="{t['green']}" font-size="9.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{comp_tag}</text>
 
-  <!-- Segmented Bar (3 + 7 + 5 + 11 = 26 PRs, total width 784) -->
-  <rect x="38" y="188" width="88" height="12" rx="3" fill="{t['green']}"/>
-  <rect x="130" y="188" width="208" height="12" rx="3" fill="{t['purple']}"/>
-  <rect x="342" y="188" width="148" height="12" rx="3" fill="{t['blue']}"/>
-  <rect x="494" y="188" width="328" height="12" rx="3" fill="{t['amber']}"/>
+  <!-- Segmented Bar with Shimmer -->
+  <g clip-path="url(#barClip_{uid})">
+    <rect x="34" y="188" width="90" height="12" fill="{t['green']}"/>
+    <rect x="128" y="188" width="212" height="12" fill="{t['purple']}"/>
+    <rect x="344" y="188" width="151" height="12" fill="{t['blue']}"/>
+    <rect x="499" y="188" width="327" height="12" fill="{t['amber']}"/>
+    <rect x="-120" y="188" width="120" height="12" fill="url(#shimmer_{uid})">
+      <animate attributeName="x" values="-120;900" dur="4.2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 
   <!-- 2x2 Legend Grid -->
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="{t['muted']}">
-    <circle cx="44" cy="218" r="4" fill="{t['green']}"/><text x="55" y="222">{leg1}</text>
-    <circle cx="434" cy="218" r="4" fill="{t['purple']}"/><text x="445" y="222">{leg2}</text>
-    <circle cx="44" cy="239" r="4" fill="{t['blue']}"/><text x="55" y="243">{leg3}</text>
-    <circle cx="434" cy="239" r="4" fill="{t['amber']}"/><text x="445" y="243">{leg4}</text>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.2" fill="{t['muted']}">
+    <circle cx="40" cy="219" r="4" fill="{t['green']}"/><text x="51" y="223">{leg1}</text>
+    <circle cx="436" cy="219" r="4" fill="{t['purple']}"/><text x="447" y="223">{leg2}</text>
+    <circle cx="40" cy="240" r="4" fill="{t['blue']}"/><text x="51" y="244">{leg3}</text>
+    <circle cx="436" cy="240" r="4" fill="{t['amber']}"/><text x="447" y="244">{leg4}</text>
   </g>
 
   <!-- Bottom-Left Recent Merged PRs Feed -->
-  <rect x="20" y="270" width="510" height="202" rx="10" fill="{t['card']}" stroke="{t['border']}"/>
-  <text x="38" y="297" fill="{t['text']}" font-size="13" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{feed_title}</text>
-  <line x1="38" y1="308" x2="512" y2="308" stroke="{t['divider']}" stroke-width="1"/>
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">
-    <text x="38" y="330" fill="{t['green']}">MERGED</text><text x="92" y="330" fill="{t['text']}">volcengine/OpenViking#8621</text><text x="310" y="330" fill="{t['muted']}">read_visible prefetch</text>
-    <text x="38" y="355" fill="{t['green']}">MERGED</text><text x="92" y="355" fill="{t['text']}">agegr/pi-web#1896</text><text x="310" y="355" fill="{t['muted']}">append-mode subagent ctx</text>
-    <text x="38" y="380" fill="{t['green']}">MERGED</text><text x="92" y="380" fill="{t['text']}">oceanbase/powercontext#2939</text><text x="310" y="380" fill="{t['muted']}">ignore ephemeral st_dev</text>
-    <text x="38" y="405" fill="{t['green']}">MERGED</text><text x="92" y="405" fill="{t['text']}">trycua/cua#7731</text><text x="310" y="405" fill="{t['muted']}">cua-driver clip &amp; compress</text>
-    <text x="38" y="430" fill="{t['green']}">MERGED</text><text x="92" y="430" fill="{t['text']}">TencentCloud/Octop#3061,#3067</text><text x="310" y="430" fill="{t['muted']}">GitHub &amp; Gitea MCP</text>
-    <text x="38" y="455" fill="{t['green']}">MERGED</text><text x="92" y="455" fill="{t['text']}">makecindy/cindy#9310,#10719</text><text x="310" y="455" fill="{t['muted']}">macOS split-view seams</text>
+  <rect x="16" y="266" width="518" height="210" rx="11" fill="{t['card']}" stroke="{t['border']}"/>
+  <text x="34" y="294" fill="{t['text']}" font-size="13" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{feed_title}</text>
+  <line x1="34" y1="305" x2="516" y2="305" stroke="{t['divider']}" stroke-width="1"/>
+  <g>
+{rows_svg}
   </g>
 
   <!-- Bottom-Right Flagship Maintainer Cards -->
-  <rect x="546" y="270" width="294" height="94" rx="10" fill="{t['card']}" stroke="{t['border']}"/>
-  <text x="562" y="295" fill="{t['blue']}" font-size="13" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">agy-context-dashboard</text>
-  <text x="824" y="295" text-anchor="end" fill="{t['amber']}" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">★ 407 · v1.0.16</text>
-  <text x="562" y="319" fill="{t['muted']}" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{p1_desc}</text>
-  <text x="562" y="338" fill="{t['muted']}" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{p1_desc2}</text>
+  <rect x="548" y="266" width="296" height="98" rx="11" fill="{t['card']}" stroke="{t['border']}"/>
+  <rect x="548" y="278" width="3.5" height="74" rx="1.5" fill="{t['blue']}"/>
+  <text x="564" y="293" fill="{t['blue']}" font-size="13" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">agy-context-dashboard</text>
+  <rect x="720" y="279" width="48" height="19" rx="5" fill="{t['amber']}" fill-opacity="0.14" stroke="{t['amber']}" stroke-opacity="0.35"/>
+  <text x="744" y="292" text-anchor="middle" fill="{t['amber']}" font-size="10" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">★ 407</text>
+  <rect x="774" y="279" width="54" height="19" rx="5" fill="{t['blue']}" fill-opacity="0.14" stroke="{t['blue']}" stroke-opacity="0.35"/>
+  <text x="801" y="292" text-anchor="middle" fill="{t['blue']}" font-size="10" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">v1.0.16</text>
+  <text x="564" y="321" fill="{t['muted']}" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{p1_desc}</text>
+  <text x="564" y="340" fill="{t['muted']}" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{p1_desc2}</text>
 
-  <rect x="546" y="378" width="294" height="94" rx="10" fill="{t['card']}" stroke="{t['border']}"/>
-  <text x="562" y="403" fill="{t['purple']}" font-size="13" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">CocoCV (cococv.cn)</text>
-  <text x="824" y="403" text-anchor="end" fill="{t['amber']}" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">★ 190 · MIT</text>
-  <text x="562" y="427" fill="{t['muted']}" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{p2_desc}</text>
-  <text x="562" y="446" fill="{t['muted']}" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{p2_desc2}</text>
+  <rect x="548" y="378" width="296" height="98" rx="11" fill="{t['card']}" stroke="{t['border']}"/>
+  <rect x="548" y="390" width="3.5" height="74" rx="1.5" fill="{t['purple']}"/>
+  <text x="564" y="405" fill="{t['purple']}" font-size="13" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">CocoCV (cococv.cn)</text>
+  <rect x="734" y="391" width="48" height="19" rx="5" fill="{t['amber']}" fill-opacity="0.14" stroke="{t['amber']}" stroke-opacity="0.35"/>
+  <text x="758" y="404" text-anchor="middle" fill="{t['amber']}" font-size="10" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">★ 190</text>
+  <rect x="788" y="391" width="40" height="19" rx="5" fill="{t['green']}" fill-opacity="0.14" stroke="{t['green']}" stroke-opacity="0.35"/>
+  <text x="808" y="404" text-anchor="middle" fill="{t['green']}" font-size="10" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">MIT</text>
+  <text x="564" y="433" fill="{t['muted']}" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{p2_desc}</text>
+  <text x="564" y="452" fill="{t['muted']}" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">{p2_desc2}</text>
 </svg>
 """
 

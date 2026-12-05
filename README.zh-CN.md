@@ -17,10 +17,6 @@
 
 后端与 AI Agent 基础设施工程师，聚焦 **Agent Execution Harness**、**上下文工程（Context Engineering）**、**MCP / ACP 工具链**与 **Go 分布式系统**。
 
----
-
-### 开源影响力总览
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-dashboard-zh-dark.svg" />
