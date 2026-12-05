@@ -1,3 +1,9 @@
+<div align="right">
+
+**English** · [简体中文](./README.zh-CN.md)
+
+</div>
+
 <div align="center">
 
 ## Hi, I’m Cocoyu 👋
@@ -5,107 +11,76 @@
 ![Animated introduction](./assets/typing.svg)
 
 [![GitHub](https://img.shields.io/badge/GitHub-wycocoyu-181717?style=flat-square&logo=github)](https://github.com/wycocoyu)
+[![Email](https://img.shields.io/badge/Email-weiyu9484%40gmail.com-0969DA?style=flat-square&logo=gmail&logoColor=white)](mailto:weiyu9484@gmail.com)
 
 </div>
 
-### 关于我
+Backend & AI Agent Infrastructure Engineer focusing on **Agent Execution Harnesses**, **Context Engineering**, **MCP / ACP Toolchains**, and **Go Distributed Systems**.
 
-我是 Cocoyu，主要做后端工程与 AI Agent 基础设施开发：
+---
 
-- **后端工程** · Go、分布式服务、中间件与微服务治理。
-- **AI & Agent 工程** · Agent Execution Harness、上下文工程、MCP / ACP 接入与桌面端工具链。
-- **开源协作** · 独立维护 `agy-context-dashboard`、`CocoCV` 等开源项目，累计向 OpenViking、CUA、TencentCloud Octop、Cindy、mcp-go、Apache Dubbo、Apache Seata-Go 等 14 个开源项目合入 26 个 PR。
+### Open-Source Telemetry
 
-### 开源项目与贡献
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-dashboard-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/bento-dashboard-light.svg" />
+    <img src="./assets/bento-dashboard-light.svg" alt="Cocoyu Open Source Bento Dashboard" width="100%" />
+  </picture>
+</p>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/volcengine/OpenViking">volcengine/OpenViking</a> · 1 merged PR</h3>
-      <p><sub>🌟 43.2k stars</sub><br/>开源 Agent 上下文数据库。修复召回上下文正文预取时使用 <code>read_visible</code>，避免越界读取。</p>
-      <a href="https://github.com/volcengine/OpenViking/pulls?q=is%3Apr+author%3Awycocoyu+is%3Amerged">View contribution →</a>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/trycua/cua">trycua/cua</a> · 1 merged PR</h3>
-      <p><sub>🌟 34.3k stars</sub><br/>Computer-Use Agent 基础设施。为 <code>cua-driver</code> 新增 <code>get_browser_state</code> 截图压缩、纯截图模式与区域裁剪。</p>
-      <a href="https://github.com/trycua/cua/pulls?q=is%3Apr+author%3Awycocoyu+is%3Amerged">View contribution →</a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/TencentCloud/Octop">TencentCloud/Octop</a> · 2 merged PRs</h3>
-      <p><sub>🌟 12.9k stars</sub><br/>腾讯云开源 Agent 平台。新增内置 GitHub（官方远程 MCP + PAT）与 Gitea 连接器支持。</p>
-      <a href="https://github.com/TencentCloud/Octop/pulls?q=is%3Apr+author%3Awycocoyu+is%3Amerged">View contributions →</a>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/makecindy/cindy">makecindy/cindy</a> · 2 merged PRs</h3>
-      <p><sub>🌟 11.0k stars</sub><br/>修复 macOS 桌面端分屏切换整窗闪烁、分屏滚动条抖动、互斥锁死与边缘接缝问题。</p>
-      <a href="https://github.com/makecindy/cindy/pulls?q=is%3Apr+author%3Awycocoyu+is%3Amerged">View contributions →</a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/mark3labs/mcp-go">mark3labs/mcp-go</a> · 2 merged PRs</h3>
-      <p><sub>🌟 9.3k stars</sub><br/>Go 语言 Model Context Protocol (MCP) 核心实现。修复 <code>AddTaskTool</code> 执行结果负载处理与客户端 SSE 示例。</p>
-      <a href="https://github.com/mark3labs/mcp-go/pulls?q=is%3Apr+author%3Awycocoyu+is%3Amerged">View contributions →</a>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/agegr/pi-web">agegr/pi-web</a> · 1 merged PR</h3>
-      <p><sub>🌟 8.6k stars</sub><br/>修复子 Agent 以 append 模式加载项目上下文文件，避免覆盖主上下文配置。</p>
-      <a href="https://github.com/agegr/pi-web/pulls?q=is%3Apr+author%3Awycocoyu+is%3Amerged">View contribution →</a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/Tencent/LoopForge">Tencent/LoopForge</a> · 2 merged PRs</h3>
-      <p><sub>🌟 6.4k stars</sub><br/>云原生 Agent 研发交付环境。接入 ZCode 作为 CLI 执行器，优化工作区克隆与容器构建进度上报。</p>
-      <a href="https://github.com/Tencent/LoopForge/pulls?q=is%3Apr+author%3Awycocoyu+is%3Amerged">View contributions →</a>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/apache/dubbo-admin">Apache Dubbo</a> · 5 merged PRs</h3>
-      <p><sub>🌟 4.1k stars</sub><br/>在 <code>dubbo-admin</code> 中参与事件总线异步分发、优雅排空和本地缓存计数改进。</p>
-      <a href="https://github.com/apache/dubbo-admin/pulls?q=is%3Apr+author%3Awycocoyu+is%3Amerged">View contributions →</a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/oceanbase/powercontext">oceanbase/powercontext</a> · 2 merged PRs</h3>
-      <p><sub>🌟 2.0k stars</sub><br/>OceanBase 开源上下文工程项目。支持 Dashboard 查看与编辑 Profile 生成提示词，修复持久化 env 文件标识。</p>
-      <a href="https://github.com/oceanbase/powercontext/pulls?q=is%3Apr+author%3Awycocoyu+is%3Amerged">View contributions →</a>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/apache/incubator-seata-go">Apache Seata-Go</a> · 3 merged PRs</h3>
-      <p><sub>🌟 1.7k stars</sub><br/>分布式事务框架。修复 RM undo log 编解码兼容问题、后台协程优雅退出，完善版本支持。</p>
-      <a href="https://github.com/apache/incubator-seata-go/pulls?q=is%3Apr+author%3Awycocoyu+is%3Amerged">View contributions →</a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/wycocoyu/agy-context-dashboard">agy-context-dashboard</a> · Creator</h3>
-      <p><sub>🌟 407 stars</sub><br/>Google Antigravity (agy) 上下文窗口、Token 用量、缓存命中率、额度仪表盘与界面汉化插件。</p>
-      <a href="https://github.com/wycocoyu/agy-context-dashboard">Explore project →</a>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/wycocoyu/cococv">CocoCV (Resume-Agent)</a> · Creator</h3>
-      <p><sub>🌟 190 stars</sub><br/>Full-stack AI Resume Platform & LaTeX Editor (<a href="https://cococv.cn">cococv.cn</a>)。一句话生成在线可修改的高清 LaTeX PDF 简历与 ATS 诊断。</p>
-      <a href="https://github.com/wycocoyu/cococv">Explore project →</a>
-    </td>
-  </tr>
-</table>
+---
+
+### Maintained Open-Source Projects
+
+| Project | Stars | Release / License | Focus & Impact |
+| :--- | :--- | :--- | :--- |
+| [**wycocoyu/agy-context-dashboard**](https://github.com/wycocoyu/agy-context-dashboard) | **407** | `v1.0.16` · MIT | Context window breakdown, token cache hit rate, quota forecast & localization plugin for Antigravity (`22` forks) |
+| [**wycocoyu/cococv**](https://github.com/wycocoyu/cococv) | **190** | Live · MIT | Full-stack AI Resume & LaTeX PDF editor ([cococv.cn](https://cococv.cn)) with ATS diagnostics and Agent CLI/Skill |
+| [**wycocoyu/agy-project-sidebar**](https://github.com/wycocoyu/agy-project-sidebar) | **2** | MIT | Persistent project, requirement & session tree sidebar for Antigravity via Sidecar + CDP injection |
+| [**wycocoyu/agy-bots**](https://github.com/wycocoyu/agy-bots) | **1** | Active | Contact-roster style persistent AI bots inside Antigravity Desktop (native MCP App) |
+| [**wycocoyu/agy-desktop**](https://github.com/wycocoyu/agy-desktop) | — | MIT | Agent Execution Harness & ACP gateway combining context compiler, sandbox, and desktop tooling |
+
+---
+
+### AI Agent Stack Map & Verifiable Merged PRs
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/agent-stack-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/agent-stack-light.svg" />
+    <img src="./assets/agent-stack-light.svg" alt="Open Source Map Across the AI Agent & Backend Stack" width="100%" />
+  </picture>
+</p>
+
+| Layer | Repository | Stars | Merged Contributions | Verified PRs |
+| :--- | :--- | :--- | :--- | :--- |
+| **L3 · Context** | [**volcengine/OpenViking**](https://github.com/volcengine/OpenViking) | 43.2k | Use `read_visible` when prefetching recalled context bodies | [#8621](https://github.com/volcengine/OpenViking/pull/8621) |
+| **L2 · Runtime** | [**trycua/cua**](https://github.com/trycua/cua) | 34.3k | Screenshot compression, screenshot-only mode & `screenshot_clip` crop in `cua-driver` | [#7731](https://github.com/trycua/cua/pull/7731) |
+| **L4 · Connectors** | [**TencentCloud/Octop**](https://github.com/TencentCloud/Octop) | 12.9k | Built-in GitHub (remote MCP + PAT) & Gitea connectors | [#3061](https://github.com/TencentCloud/Octop/pull/3061) · [#3067](https://github.com/TencentCloud/Octop/pull/3067) |
+| **L1 · Desktop** | [**makecindy/cindy**](https://github.com/makecindy/cindy) | 11.0k | Fix macOS split-view flicker, scrollbar oscillation, mutual latch & subpixel pane seams | [#9310](https://github.com/makecindy/cindy/pull/9310) · [#10719](https://github.com/makecindy/cindy/pull/10719) |
+| **L4 · Protocol** | [**mark3labs/mcp-go**](https://github.com/mark3labs/mcp-go) | 9.3k | Fix `AddTaskTool` result payload handling & client SSE examples | [#747](https://github.com/mark3labs/mcp-go/pull/747) · [#765](https://github.com/mark3labs/mcp-go/pull/765) |
+| **L2 · Runtime** | [**agegr/pi-web**](https://github.com/agegr/pi-web) | 8.6k | Load subagent project context files in append mode | [#1896](https://github.com/agegr/pi-web/pull/1896) |
+| **L2 · Runtime** | [**Tencent/LoopForge**](https://github.com/Tencent/LoopForge) | 6.4k | Add ZCode CLI executor & workspace clone/image build progress reporting | [#150](https://github.com/Tencent/LoopForge/pull/150) · [#161](https://github.com/Tencent/LoopForge/pull/161) |
+| **L4 · Distributed** | [**apache/dubbo-admin**](https://github.com/apache/dubbo-admin) | 4.1k | Per-subscriber async eventbus dispatch with graceful drain & local cache counter | [5 merged PRs →](https://github.com/apache/dubbo-admin/pulls?q=is%3Apr+author%3Awycocoyu+is%3Amerged) |
+| **L3 · Context** | [**oceanbase/powercontext**](https://github.com/oceanbase/powercontext) | 2.0k | Dashboard Profile prompt editor & ignore ephemeral `st_dev` in env-file identity | [#2721](https://github.com/oceanbase/powercontext/pull/2721) · [#2939](https://github.com/oceanbase/powercontext/pull/2939) |
+| **L4 · Distributed** | [**apache/incubator-seata-go**](https://github.com/apache/incubator-seata-go) | 1.7k | Align RM undo log codec with Java wire format, graceful goroutine exit & version support | [#895](https://github.com/apache/incubator-seata-go/pull/895) · [#996](https://github.com/apache/incubator-seata-go/pull/996) · [#1135](https://github.com/apache/incubator-seata-go/pull/1135) |
 
 <details>
-<summary><strong>更多已合并开源贡献（5 merged PRs · OpenMeld / OpenCode Goal Plugin / AIResume / Pairlet）</strong></summary>
+<summary><strong>More Merged Open-Source Contributions (5 PRs · OpenMeld / OpenCode Goal Plugin / AIResume / Pairlet)</strong></summary>
 
-| 项目 | Stars | 贡献内容 | PR |
+| Repository | Stars | Contribution | PR |
 | :--- | :--- | :--- | :--- |
-| [**amplifthq/openmeld**](https://github.com/amplifthq/openmeld) | 🌟 1.4k | 为 Agent 消息路由网关添加 Discord adapter 与协议支持 | [#70](https://github.com/amplifthq/openmeld/pull/70) |
-| [**prevalentWare/opencode-goal-plugin**](https://github.com/prevalentWare/opencode-goal-plugin) | 🌟 535 | 将命令级 `session.wait` 限制在 ACP 路径，规避 Desktop 60s 超时 | [#118](https://github.com/prevalentWare/opencode-goal-plugin/pull/118) |
-| [**weidong-repo/AIResume**](https://github.com/weidong-repo/AIResume) | 🌟 209 | 优化简历模板起止时间边界显示逻辑 | [#9](https://github.com/weidong-repo/AIResume/pull/9) |
-| [**heypandax/pairlet**](https://github.com/heypandax/pairlet) | 🌟 162 | 桌面端主内容区分屏并行输入 & 拖拽会话行触发分屏 | [#327](https://github.com/heypandax/pairlet/pull/327) · [#335](https://github.com/heypandax/pairlet/pull/335) |
+| [**amplifthq/openmeld**](https://github.com/amplifthq/openmeld) | 1.4k | Add Discord adapter & protocol support for Agent message routing gateway | [#70](https://github.com/amplifthq/openmeld/pull/70) |
+| [**prevalentWare/opencode-goal-plugin**](https://github.com/prevalentWare/opencode-goal-plugin) | 535 | Scope command-level `session.wait` to ACP path to avoid Desktop 60s timeout | [#118](https://github.com/prevalentWare/opencode-goal-plugin/pull/118) |
+| [**weidong-repo/AIResume**](https://github.com/weidong-repo/AIResume) | 209 | Improve resume template date range edge-case rendering | [#9](https://github.com/weidong-repo/AIResume/pull/9) |
+| [**heypandax/pairlet**](https://github.com/heypandax/pairlet) | 162 | Multi-pane parallel input & drag-and-drop split view on desktop | [#327](https://github.com/heypandax/pairlet/pull/327) · [#335](https://github.com/heypandax/pairlet/pull/335) |
 
 </details>
 
-### 常用技术
+---
+
+### Tech Stack
 
 ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
@@ -117,7 +92,8 @@
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-333333?style=flat-square&logo=linux&logoColor=white)
 
-### 正在循环
+<details>
+<summary><strong>Currently Looping · 10 Tracks on NetEase Cloud Music</strong></summary>
 
 <table>
   <tr>
@@ -236,10 +212,12 @@
   </tr>
 </table>
 
+</details>
+
 ---
 
 <div align="center">
 
-欢迎交流后端工程、AI 应用与开源协作。<br/>
+Open to collaborating on AI Agent Infrastructure, Context Engineering, and Distributed Backend Systems.
 
 </div>

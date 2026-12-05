@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 492" width="860" height="492" role="img" aria-label="Cocoyu Open Source Bento Dashboard">
+  <rect width="860" height="492" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+
+  <!-- Top-Left Identity Card -->
+  <rect x="20" y="20" width="540" height="112" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <circle cx="44" cy="48" r="5.5" fill="#1a7f37">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <text x="58" y="52" fill="#57606a" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">在线 · 开源维护者 &amp; AGENT 基础设施工程师</text>
+  <text x="38" y="84" fill="#1f2328" font-size="23" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Hi, I'm Cocoyu (@wycocoyu)</text>
+  <text x="38" y="110" fill="#57606a" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">维护 agy-context-dashboard (★407) 与 CocoCV (★190) · 14 个开源仓贡献者</text>
+
+  <!-- Top-Right KPI Card -->
+  <rect x="576" y="20" width="264" height="112" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="596" y="47" fill="#57606a" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">开源影响力总览</text>
+  <text x="596" y="86" fill="#9a6700" font-size="28" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">600</text>
+  <text x="596" y="108" fill="#57606a" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">自研 Stars</text>
+  <text x="684" y="86" fill="#0969da" font-size="28" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">26</text>
+  <text x="684" y="108" fill="#57606a" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">已合并 PR</text>
+  <text x="766" y="86" fill="#1a7f37" font-size="28" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">14</text>
+  <text x="766" y="108" fill="#57606a" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">外部开源仓</text>
+
+  <!-- Middle Contribution Composition Card -->
+  <rect x="20" y="148" width="820" height="106" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="38" y="174" fill="#1f2328" font-size="13" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">外部贡献分布 · 26 个已合并 PR（按领域）</text>
+  <text x="822" y="174" text-anchor="end" fill="#57606a" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">VERIFIED OSS</text>
+
+  <!-- Segmented Bar (3 + 7 + 5 + 11 = 26 PRs, total width 784) -->
+  <rect x="38" y="188" width="88" height="12" rx="3" fill="#1a7f37"/>
+  <rect x="130" y="188" width="208" height="12" rx="3" fill="#8250df"/>
+  <rect x="342" y="188" width="148" height="12" rx="3" fill="#0969da"/>
+  <rect x="494" y="188" width="328" height="12" rx="3" fill="#9a6700"/>
+
+  <!-- 2x2 Legend Grid -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#57606a">
+    <circle cx="44" cy="218" r="4" fill="#1a7f37"/><text x="55" y="222">上下文与记忆 (3): OpenViking, PowerContext</text>
+    <circle cx="434" cy="218" r="4" fill="#8250df"/><text x="445" y="222">Agent 运行时与连接器 (7): CUA, Octop, LoopForge, pi-web, Goal</text>
+    <circle cx="44" cy="239" r="4" fill="#0969da"/><text x="55" y="243">桌面端与界面 (5): Cindy, Pairlet, AIResume</text>
+    <circle cx="434" cy="239" r="4" fill="#9a6700"/><text x="445" y="243">协议与分布式底座 (11): mcp-go, OpenMeld, Dubbo, Seata-Go</text>
+  </g>
+
+  <!-- Bottom-Left Recent Merged PRs Feed -->
+  <rect x="20" y="270" width="510" height="202" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="38" y="297" fill="#1f2328" font-size="13" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">近期已合并外部 PR 精选</text>
+  <line x1="38" y1="308" x2="512" y2="308" stroke="#d8dee4" stroke-width="1"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">
+    <text x="38" y="330" fill="#1a7f37">MERGED</text><text x="92" y="330" fill="#1f2328">volcengine/OpenViking#8621</text><text x="310" y="330" fill="#57606a">read_visible prefetch</text>
+    <text x="38" y="355" fill="#1a7f37">MERGED</text><text x="92" y="355" fill="#1f2328">agegr/pi-web#1896</text><text x="310" y="355" fill="#57606a">append-mode subagent ctx</text>
+    <text x="38" y="380" fill="#1a7f37">MERGED</text><text x="92" y="380" fill="#1f2328">oceanbase/powercontext#2939</text><text x="310" y="380" fill="#57606a">ignore ephemeral st_dev</text>
+    <text x="38" y="405" fill="#1a7f37">MERGED</text><text x="92" y="405" fill="#1f2328">trycua/cua#7731</text><text x="310" y="405" fill="#57606a">cua-driver clip &amp; compress</text>
+    <text x="38" y="430" fill="#1a7f37">MERGED</text><text x="92" y="430" fill="#1f2328">TencentCloud/Octop#3061,#3067</text><text x="310" y="430" fill="#57606a">GitHub &amp; Gitea MCP</text>
+    <text x="38" y="455" fill="#1a7f37">MERGED</text><text x="92" y="455" fill="#1f2328">makecindy/cindy#9310,#10719</text><text x="310" y="455" fill="#57606a">macOS split-view seams</text>
+  </g>
+
+  <!-- Bottom-Right Flagship Maintainer Cards -->
+  <rect x="546" y="270" width="294" height="94" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="562" y="295" fill="#0969da" font-size="13" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">agy-context-dashboard</text>
+  <text x="824" y="295" text-anchor="end" fill="#9a6700" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">★ 407 · v1.0.16</text>
+  <text x="562" y="319" fill="#57606a" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Antigravity 上下文窗口、Token 缓存</text>
+  <text x="562" y="338" fill="#57606a" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">命中率与额度仪表盘插件</text>
+
+  <rect x="546" y="378" width="294" height="94" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="562" y="403" fill="#8250df" font-size="13" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">CocoCV (cococv.cn)</text>
+  <text x="824" y="403" text-anchor="end" fill="#9a6700" font-size="11" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">★ 190 · MIT</text>
+  <text x="562" y="427" fill="#57606a" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">AI 对话式 LaTeX PDF 简历与</text>
+  <text x="562" y="446" fill="#57606a" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">ATS 诊断平台（含 CLI / Skill）</text>
+</svg>
