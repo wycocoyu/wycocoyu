@@ -248,6 +248,101 @@ def render_stack(t: dict[str, str], lang: str = "en") -> str:
 """
 
 
+def render_playlist(t: dict[str, str], mode: str) -> str:
+    vinyl_bg = "#1f2937" if mode == "dark" else "#24292f"
+    vinyl_stroke = t["border"] if mode == "dark" else t["muted"]
+    track_bar_bg = t["divider"]
+    tracks = [
+        ("01 · PLAYING", "旅行中忘记", "袁娅维 · 《T.I.A.》", t["green"], t["green"]),
+        ("02 · INDIE", "嫉妒", "陈绮贞 · 《让我想一想》", t["blue"], t["border"]),
+        ("03 · CLASSIC", "你要的爱", "戴佩妮 · 《怎样》", t["purple"], t["border"]),
+        ("04 · CANTO", "苏州河", "薛凯琪 · 《Read Me》", t["amber"], t["border"]),
+        ("05 · K-POP", "Ditto", "NewJeans · 《OMG》", t["blue"], t["border"]),
+        ("06 · ACOUSTIC", "过季短袖", "廖俊涛 · 《过季短袖》", t["muted"], t["border"]),
+        ("07 · MANDOPOP", "当冬夜渐暖", "孙燕姿 · 《是时候》", t["blue"], t["border"]),
+        ("08 · BALLAD", "半句再见", "孙燕姿 · 《半句再见》", t["blue"], t["border"]),
+        ("09 · SOUL", "Letting Go", "蔡健雅 · 《说到爱》", t["purple"], t["border"]),
+        ("10 · K-ROCK", "聚集记忆的时间", "Nell · 기억을 걷는 시간", t["green"], t["border"]),
+    ]
+    bars_spec = [
+        ("14;52;22;46;14", "64;26;56;32;64", "1.1s"), ("42;18;56;26;42", "36;60;22;52;36", "0.9s"),
+        ("20;58;30;48;20", "58;20;48;30;58", "1.3s"), ("48;16;44;60;48", "30;62;34;18;30", "1.0s"),
+        ("28;60;18;50;28", "50;18;60;28;50", "1.25s"), ("54;22;48;14;54", "24;56;30;64;24", "0.95s"),
+        ("18;46;58;24;18", "60;32;20;54;60", "1.15s"), ("36;58;20;44;36", "42;20;58;34;42", "0.85s"),
+        ("50;18;54;28;50", "28;60;24;50;28", "1.35s"), ("22;50;16;56;22", "56;28;62;22;56", "1.05s"),
+        ("44;24;60;18;44", "34;54;18;60;34", "1.2s"), ("16;48;36;54;16", "62;30;42;24;62", "0.92s"),
+        ("56;20;44;30;56", "22;58;34;48;22", "1.28s"), ("26;56;22;46;26", "52;22;56;32;52", "1.08s"),
+        ("40;14;52;36;40", "38;64;26;42;38", "0.88s"), ("18;54;28;48;18", "60;24;50;30;60", "1.18s"),
+        ("52;24;46;18;52", "26;54;32;60;26", "1.02s"), ("30;58;16;42;30", "48;20;62;36;48", "1.32s"),
+        ("46;18;54;26;46", "32;60;24;52;32", "0.96s"), ("20;48;34;58;20", "58;30;44;20;58", "1.14s"),
+        ("54;22;40;16;54", "24;56;38;62;24", "1.22s"), ("24;50;18;46;24", "54;28;60;32;54", "0.91s"),
+        ("38;16;56;28;38", "40;62;22;50;40", "1.11s"), ("14;44;26;50;14", "64;34;52;28;64", "1.27s"),
+    ]
+    bars_svg = "\n".join(
+        f'      <rect x="{i*13}" y="30" width="8" height="40" rx="3">'
+        f'<animate attributeName="height" values="{h}" dur="{d}" repeatCount="indefinite"/>'
+        f'<animate attributeName="y" values="{y}" dur="{d}" repeatCount="indefinite"/></rect>'
+        for i, (h, y, d) in enumerate(bars_spec)
+    )
+    cards_svg = []
+    for idx, (tag, name, artist, tag_color, border_color) in enumerate(tracks):
+        col = idx % 5
+        row = idx // 5
+        x = 20 + col * 166
+        y = 154 + row * 98
+        w = 156 if col == 4 else 154
+        cards_svg.append(
+            f'    <g transform="translate({x}, {y})">\n'
+            f'      <rect width="{w}" height="84" rx="9" fill="{t["card"]}" stroke="{border_color}"/>\n'
+            f'      <text x="12" y="24" fill="{tag_color}" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{tag}</text>\n'
+            f'      <text x="12" y="47" fill="{t["text"]}" font-size="13.5" font-weight="700">{name}</text>\n'
+            f'      <text x="12" y="67" fill="{t["muted"]}" font-size="11">{artist}</text>\n'
+            f'    </g>'
+        )
+    cards_joined = "\n".join(cards_svg)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="860" height="360" role="img" aria-label="Now Looping Playlist Equalizer">
+  <defs>
+    <linearGradient id="eqGrad_{mode}" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="{t['green']}"/>
+      <stop offset="55%" stop-color="{t['blue']}"/>
+      <stop offset="100%" stop-color="{t['purple']}"/>
+    </linearGradient>
+  </defs>
+  <rect width="860" height="360" rx="14" fill="{t['canvas']}" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect x="20" y="20" width="820" height="118" rx="10" fill="{t['card']}" stroke="{t['border']}"/>
+  <g transform="translate(78,79)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="8s" repeatCount="indefinite"/>
+      <circle r="40" fill="{vinyl_bg}" stroke="{vinyl_stroke}" stroke-width="1.5"/>
+      <circle r="31" fill="none" stroke="{vinyl_stroke}" stroke-width="0.7" stroke-opacity="0.6"/>
+      <circle r="22" fill="none" stroke="{vinyl_stroke}" stroke-width="0.7" stroke-opacity="0.6"/>
+      <circle r="13" fill="{t['amber']}"/>
+      <circle r="4" fill="{t['canvas']}"/>
+    </g>
+  </g>
+  <circle cx="144" cy="46" r="4.5" fill="{t['green']}">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <text x="156" y="50" fill="{t['muted']}" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">NOW LOOPING · NETEASE CLOUD MUSIC (10 TRACKS)</text>
+  <text x="140" y="80" fill="{t['text']}" font-size="21" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif">旅行中忘记</text>
+  <text x="140" y="103" fill="{t['muted']}" font-size="13" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif">袁娅维 · 《T.I.A.》</text>
+  <rect x="140" y="116" width="320" height="4" rx="2" fill="{track_bar_bg}"/>
+  <rect x="140" y="116" width="120" height="4" rx="2" fill="url(#eqGrad_{mode})">
+    <animate attributeName="width" values="60;290;60" dur="14s" repeatCount="indefinite"/>
+  </rect>
+  <g transform="translate(500, 42)">
+    <text x="318" y="8" text-anchor="end" fill="{t['muted']}" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">HI-RES AUDIO SPECTRUM</text>
+    <g fill="url(#eqGrad_{mode})">
+{bars_svg}
+    </g>
+  </g>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif">
+{cards_joined}
+  </g>
+</svg>
+"""
+
+
 def main() -> None:
     assets_dir = Path(__file__).resolve().parent.parent / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
@@ -256,7 +351,8 @@ def main() -> None:
         (assets_dir / f"bento-dashboard-zh-{mode}.svg").write_text(render_bento(theme, "zh"), encoding="utf-8")
         (assets_dir / f"agent-stack-{mode}.svg").write_text(render_stack(theme, "en"), encoding="utf-8")
         (assets_dir / f"agent-stack-zh-{mode}.svg").write_text(render_stack(theme, "zh"), encoding="utf-8")
-    print("Generated 8 SVGs in", assets_dir)
+        (assets_dir / f"playlist-equalizer-{mode}.svg").write_text(render_playlist(theme, mode), encoding="utf-8")
+    print("Generated 10 SVGs in", assets_dir)
 
 
 if __name__ == "__main__":
