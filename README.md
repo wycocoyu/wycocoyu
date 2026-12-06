@@ -25,6 +25,16 @@ Backend & AI Agent Infrastructure Engineer focusing on **Agent Execution Harness
   </picture>
 </p>
 
+### AI Coding Activity & Token Heatmap
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/coding-token-heatmap-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/coding-token-heatmap-light.svg" />
+    <img src="./assets/coding-token-heatmap-light.svg" alt="Coding Token Heatmap (Last 6 Months)" width="100%" />
+  </picture>
+</p>
+
 ---
 
 ### Maintained Open-Source Projects

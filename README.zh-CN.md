@@ -25,6 +25,16 @@
   </picture>
 </p>
 
+### AI Coding 活跃度与 Token 消耗热力图
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/coding-token-heatmap-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/coding-token-heatmap-light.svg" />
+    <img src="./assets/coding-token-heatmap-light.svg" alt="近半年 AI Coding Token 消耗热力图" width="100%" />
+  </picture>
+</p>
+
 ---
 
 ### 独立维护的开源项目
