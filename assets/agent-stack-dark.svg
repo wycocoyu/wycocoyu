@@ -2,21 +2,19 @@
   <rect width="860" height="536" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
 
   <text x="32" y="42" fill="#e6edf3" font-size="18.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Open Source Map Across the AI Agent &amp; Backend Stack</text>
-  <text x="32" y="64" fill="#8b949e" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">26 merged PRs and flagship OSS projects aligned across 4 architectural layers</text>
+  <text x="32" y="64" fill="#8b949e" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">27 merged PRs and flagship OSS projects aligned across 4 architectural layers</text>
 
-  <!-- Animated vertical backbone -->
   <line x1="430" y1="88" x2="430" y2="504" stroke="#30363d" stroke-width="2" stroke-dasharray="5 4"/>
   <circle cx="430" cy="110" r="4" fill="#58a6ff">
     <animate attributeName="cy" values="92;500;92" dur="6s" repeatCount="indefinite"/>
   </circle>
 
-  <!-- L1 -->
   <rect x="28" y="86" width="804" height="94" rx="10" fill="#161b22" stroke="#30363d"/>
   <text x="46" y="109" fill="#58a6ff" font-size="11" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">L1 · DESKTOP &amp; DEVELOPER SURFACE</text>
   <g transform="translate(46,120)">
     <rect width="244" height="46" rx="8" fill="#0d1117" stroke="#58a6ff" stroke-opacity="0.55"/>
     <text x="12" y="19" fill="#e6edf3" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">agy-context-dashboard</text>
-    <text x="12" y="36" fill="#8b949e" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Creator · ★ 407 · v1.0.16</text>
+    <text x="12" y="36" fill="#8b949e" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Creator · ★ 420 · v1.0.18</text>
   </g>
   <g transform="translate(304,120)">
     <rect width="248" height="46" rx="8" fill="#0d1117" stroke="#58a6ff" stroke-opacity="0.55"/>
@@ -29,13 +27,12 @@
     <text x="12" y="36" fill="#8b949e" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Creator ★ 190 · +2 split-pane PRs</text>
   </g>
 
-  <!-- L2 -->
   <rect x="28" y="196" width="804" height="94" rx="10" fill="#161b22" stroke="#30363d"/>
   <text x="46" y="219" fill="#a371f7" font-size="11" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">L2 · AGENT RUNTIME &amp; COMPUTER-USE HARNESS</text>
   <g transform="translate(46,230)">
     <rect width="244" height="46" rx="8" fill="#0d1117" stroke="#a371f7" stroke-opacity="0.55"/>
-    <text x="12" y="19" fill="#e6edf3" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">trycua/cua (★ 34.3k)</text>
-    <text x="12" y="36" fill="#8b949e" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">#7731 · cua-driver clip/compress</text>
+    <text x="12" y="19" fill="#e6edf3" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">trycua/cua (★ 34.5k)</text>
+    <text x="12" y="36" fill="#8b949e" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">1 PR · cua-driver clip/compress</text>
   </g>
   <g transform="translate(304,230)">
     <rect width="248" height="46" rx="8" fill="#0d1117" stroke="#a371f7" stroke-opacity="0.55"/>
@@ -45,16 +42,15 @@
   <g transform="translate(566,230)">
     <rect width="248" height="46" rx="8" fill="#0d1117" stroke="#a371f7" stroke-opacity="0.55"/>
     <text x="12" y="19" fill="#e6edf3" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">agegr/pi-web (★ 8.6k)</text>
-    <text x="12" y="36" fill="#8b949e" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">#1896 · append-mode subagent ctx</text>
+    <text x="12" y="36" fill="#8b949e" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">1 PR · append-mode subagent ctx</text>
   </g>
 
-  <!-- L3 -->
   <rect x="28" y="306" width="804" height="94" rx="10" fill="#161b22" stroke="#30363d"/>
   <text x="46" y="329" fill="#3fb950" font-size="11" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">L3 · CONTEXT &amp; MEMORY INFRASTRUCTURE</text>
   <g transform="translate(46,340)">
     <rect width="376" height="46" rx="8" fill="#0d1117" stroke="#3fb950" stroke-opacity="0.55"/>
-    <text x="12" y="19" fill="#e6edf3" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">volcengine/OpenViking (★ 43.2k)</text>
-    <text x="12" y="36" fill="#8b949e" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">#8621 · read_visible prefetch for recalled context</text>
+    <text x="12" y="19" fill="#e6edf3" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">volcengine/OpenViking (★ 43.3k)</text>
+    <text x="12" y="36" fill="#8b949e" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">1 PR · read_visible prefetch for recalled context</text>
   </g>
   <g transform="translate(438,340)">
     <rect width="376" height="46" rx="8" fill="#0d1117" stroke="#3fb950" stroke-opacity="0.55"/>
@@ -62,13 +58,12 @@
     <text x="12" y="36" fill="#8b949e" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">2 PRs · prompt editor &amp; ephemeral st_dev fix</text>
   </g>
 
-  <!-- L4 -->
   <rect x="28" y="416" width="804" height="98" rx="10" fill="#161b22" stroke="#30363d"/>
   <text x="46" y="439" fill="#d29922" font-size="11" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">L4 · MCP CONNECTORS &amp; DISTRIBUTED BACKEND</text>
   <g transform="translate(46,450)">
     <rect width="182" height="46" rx="8" fill="#0d1117" stroke="#d29922" stroke-opacity="0.55"/>
-    <text x="10" y="19" fill="#e6edf3" font-size="11.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Octop (★ 12.9k)</text>
-    <text x="10" y="36" fill="#8b949e" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">2 PRs · GitHub/Gitea MCP</text>
+    <text x="10" y="19" fill="#e6edf3" font-size="11.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Octop (★ 13.0k)</text>
+    <text x="10" y="36" fill="#8b949e" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">3 PRs · GitHub/Gitea MCP</text>
   </g>
   <g transform="translate(240,450)">
     <rect width="182" height="46" rx="8" fill="#0d1117" stroke="#d29922" stroke-opacity="0.55"/>

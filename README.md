@@ -31,7 +31,7 @@ Backend & AI Agent Infrastructure Engineer focusing on **Agent Execution Harness
 
 | Project | Stars | Release / License | Focus & Impact |
 | :--- | :--- | :--- | :--- |
-| [**wycocoyu/agy-context-dashboard**](https://github.com/wycocoyu/agy-context-dashboard) | **407** | `v1.0.16` · MIT | Context window breakdown, token cache hit rate, quota forecast & localization plugin for Antigravity (`22` forks) |
+| [**wycocoyu/agy-context-dashboard**](https://github.com/wycocoyu/agy-context-dashboard) | **420** | `v1.0.18` · MIT | Context window breakdown, token cache hit rate, quota forecast & localization plugin for Antigravity (`22` forks) |
 | [**wycocoyu/cococv**](https://github.com/wycocoyu/cococv) | **190** | Live · MIT | Full-stack AI Resume & LaTeX PDF editor ([cococv.cn](https://cococv.cn)) with ATS diagnostics and Agent CLI/Skill |
 
 ---
@@ -48,9 +48,9 @@ Backend & AI Agent Infrastructure Engineer focusing on **Agent Execution Harness
 
 | Layer | Repository | Stars | Merged Contributions | Verified PRs |
 | :--- | :--- | :--- | :--- | :--- |
-| **L3 · Context** | [**volcengine/OpenViking**](https://github.com/volcengine/OpenViking) | 43.2k | Use `read_visible` when prefetching recalled context bodies | [#8621](https://github.com/volcengine/OpenViking/pull/8621) |
-| **L2 · Runtime** | [**trycua/cua**](https://github.com/trycua/cua) | 34.3k | Screenshot compression, screenshot-only mode & `screenshot_clip` crop in `cua-driver` | [#7731](https://github.com/trycua/cua/pull/7731) |
-| **L4 · Connectors** | [**TencentCloud/Octop**](https://github.com/TencentCloud/Octop) | 12.9k | Built-in GitHub (remote MCP + PAT) & Gitea connectors | [#3061](https://github.com/TencentCloud/Octop/pull/3061) · [#3067](https://github.com/TencentCloud/Octop/pull/3067) |
+| **L3 · Context** | [**volcengine/OpenViking**](https://github.com/volcengine/OpenViking) | 43.3k | Use `read_visible` when prefetching recalled context bodies | [#8621](https://github.com/volcengine/OpenViking/pull/8621) |
+| **L2 · Runtime** | [**trycua/cua**](https://github.com/trycua/cua) | 34.5k | Screenshot compression, screenshot-only mode & `screenshot_clip` crop in `cua-driver` | [#7731](https://github.com/trycua/cua/pull/7731) |
+| **L4 · Connectors** | [**TencentCloud/Octop**](https://github.com/TencentCloud/Octop) | 13.0k | Built-in GitHub (remote MCP + PAT) & Gitea connectors | [#3061](https://github.com/TencentCloud/Octop/pull/3061) · [#3067](https://github.com/TencentCloud/Octop/pull/3067) |
 | **L1 · Desktop** | [**makecindy/cindy**](https://github.com/makecindy/cindy) | 11.0k | Fix macOS split-view flicker, scrollbar oscillation, mutual latch & subpixel pane seams | [#9310](https://github.com/makecindy/cindy/pull/9310) · [#10719](https://github.com/makecindy/cindy/pull/10719) |
 | **L4 · Protocol** | [**mark3labs/mcp-go**](https://github.com/mark3labs/mcp-go) | 9.3k | Fix `AddTaskTool` result payload handling & client SSE examples | [#747](https://github.com/mark3labs/mcp-go/pull/747) · [#765](https://github.com/mark3labs/mcp-go/pull/765) |
 | **L2 · Runtime** | [**agegr/pi-web**](https://github.com/agegr/pi-web) | 8.6k | Load subagent project context files in append mode | [#1896](https://github.com/agegr/pi-web/pull/1896) |

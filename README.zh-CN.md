@@ -31,7 +31,7 @@
 
 | 项目 | Stars | 版本 / 协议 | 定位与核心能力 |
 | :--- | :--- | :--- | :--- |
-| [**wycocoyu/agy-context-dashboard**](https://github.com/wycocoyu/agy-context-dashboard) | **407** | `v1.0.16` · MIT | Google Antigravity 上下文窗口拆解、Token 缓存命中率、额度预测与界面汉化插件（`22` forks） |
+| [**wycocoyu/agy-context-dashboard**](https://github.com/wycocoyu/agy-context-dashboard) | **420** | `v1.0.18` · MIT | Google Antigravity 上下文窗口拆解、Token 缓存命中率、额度预测与界面汉化插件（`22` forks） |
 | [**wycocoyu/cococv**](https://github.com/wycocoyu/cococv) | **190** | 在线运行 · MIT | 全栈 AI 简历与 LaTeX PDF 编辑器（[cococv.cn](https://cococv.cn)），支持 ATS 诊断与 Agent CLI/Skill |
 
 ---
@@ -48,9 +48,9 @@
 
 | 架构层级 | 仓库 | Stars | 核心贡献 | 已合并 PR |
 | :--- | :--- | :--- | :--- | :--- |
-| **L3 · 上下文** | [**volcengine/OpenViking**](https://github.com/volcengine/OpenViking) | 43.2k | 修复召回上下文正文预取时使用 `read_visible`，避免越界读取 | [#8621](https://github.com/volcengine/OpenViking/pull/8621) |
-| **L2 · 运行时** | [**trycua/cua**](https://github.com/trycua/cua) | 34.3k | 为 `cua-driver` 新增 `get_browser_state` 截图压缩、纯截图模式与区域裁剪 | [#7731](https://github.com/trycua/cua/pull/7731) |
-| **L4 · 连接器** | [**TencentCloud/Octop**](https://github.com/TencentCloud/Octop) | 12.9k | 新增内置 GitHub（官方远程 MCP + PAT）与 Gitea 连接器 | [#3061](https://github.com/TencentCloud/Octop/pull/3061) · [#3067](https://github.com/TencentCloud/Octop/pull/3067) |
+| **L3 · 上下文** | [**volcengine/OpenViking**](https://github.com/volcengine/OpenViking) | 43.3k | 修复召回上下文正文预取时使用 `read_visible`，避免越界读取 | [#8621](https://github.com/volcengine/OpenViking/pull/8621) |
+| **L2 · 运行时** | [**trycua/cua**](https://github.com/trycua/cua) | 34.5k | 为 `cua-driver` 新增 `get_browser_state` 截图压缩、纯截图模式与区域裁剪 | [#7731](https://github.com/trycua/cua/pull/7731) |
+| **L4 · 连接器** | [**TencentCloud/Octop**](https://github.com/TencentCloud/Octop) | 13.0k | 新增内置 GitHub（官方远程 MCP + PAT）与 Gitea 连接器 | [#3061](https://github.com/TencentCloud/Octop/pull/3061) · [#3067](https://github.com/TencentCloud/Octop/pull/3067) |
 | **L1 · 桌面端** | [**makecindy/cindy**](https://github.com/makecindy/cindy) | 11.0k | 修复 macOS 分屏闪烁、滚动条抖动、互斥锁死与亚像素接缝问题 | [#9310](https://github.com/makecindy/cindy/pull/9310) · [#10719](https://github.com/makecindy/cindy/pull/10719) |
 | **L4 · 协议** | [**mark3labs/mcp-go**](https://github.com/mark3labs/mcp-go) | 9.3k | 修复 `AddTaskTool` 执行结果负载处理与客户端 SSE 示例 | [#747](https://github.com/mark3labs/mcp-go/pull/747) · [#765](https://github.com/mark3labs/mcp-go/pull/765) |
 | **L2 · 运行时** | [**agegr/pi-web**](https://github.com/agegr/pi-web) | 8.6k | 修复子 Agent 以 append 模式加载项目上下文文件 | [#1896](https://github.com/agegr/pi-web/pull/1896) |
